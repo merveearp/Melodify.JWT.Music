@@ -91,15 +91,25 @@ namespace Melodify.BusinessLayer.Concrete
                     Description = "Aktif Free paketi bulunamadı."
                 });
             }
+            var now = DateTime.UtcNow;
+
             var user = new AppUser
             {
                 Name = registerDto.Name,
                 UserName = registerDto.UserName,
                 Email = registerDto.Email,
                 Surname = registerDto.Surname,
-                PackageId=freePackage.PackageId,
-                PackageStartDate=DateTime.UtcNow
-                
+                PackageId = freePackage.PackageId,
+                PackageStartDate = now,
+
+                UserUsage = new UserUsage
+                {
+                    ListeningMonthStartUtc = now,
+                    SkipHourStartUtc = now,
+                    MonthlyListeningCount = 0,
+                    HourlySkipCount = 0,
+                    ListeningsSinceLastAd = 0
+                }
             };
 
             var newUser = await _userManager.CreateAsync(user, registerDto.Password);

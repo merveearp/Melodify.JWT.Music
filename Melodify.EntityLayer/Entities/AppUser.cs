@@ -16,6 +16,8 @@ namespace Melodify.EntityLayer.Entities
         public int PackageId { get; set; }
         public Package Package { get; set; }
 
+        public UserUsage? UserUsage { get; set; }
+
         public DateTime? PackageStartDate { get; set; }
         public DateTime? PackageEndDate { get; set; }
 
