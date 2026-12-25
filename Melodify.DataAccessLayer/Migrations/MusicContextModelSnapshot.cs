@@ -438,6 +438,41 @@ namespace Melodify.DataAccessLayer.Migrations
                     b.ToTable("SongLikes");
                 });
 
+            modelBuilder.Entity("Melodify.EntityLayer.Entities.UserUsage", b =>
+                {
+                    b.Property<int>("UserUsageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UserUsageId"));
+
+                    b.Property<int>("HourlySkipCount")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ListeningMonthStartUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ListeningsSinceLastAd")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MonthlyListeningCount")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("SkipHourStartUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("UserUsageId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("UserUsages");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -669,6 +704,17 @@ namespace Melodify.DataAccessLayer.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Melodify.EntityLayer.Entities.UserUsage", b =>
+                {
+                    b.HasOne("Melodify.EntityLayer.Entities.AppUser", "User")
+                        .WithOne("UserUsage")
+                        .HasForeignKey("Melodify.EntityLayer.Entities.UserUsage", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -727,6 +773,8 @@ namespace Melodify.DataAccessLayer.Migrations
                     b.Navigation("Playlists");
 
                     b.Navigation("SongLikes");
+
+                    b.Navigation("UserUsage");
                 });
 
             modelBuilder.Entity("Melodify.EntityLayer.Entities.Artist", b =>

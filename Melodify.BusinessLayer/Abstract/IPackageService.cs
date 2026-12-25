@@ -12,5 +12,6 @@ namespace Melodify.BusinessLayer.Abstract
         Task<List<ResultPackageDto>> GetAllAsync();
         Task<ResultPackageDto> GetByIdAsync(int id);
         Task UpdateAsync(UpdatePackageDto updateDto);
+        Task ChangePackageAsync(string userId,int packageId);
     }
 }

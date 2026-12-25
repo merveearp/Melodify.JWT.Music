@@ -20,6 +20,7 @@ namespace Melodify.DataAccessLayer.Context
         public DbSet<PlaylistSong> PlaylistSongs { get; set; }
         public DbSet<SongLike> SongLikes { get; set; }
         public DbSet<ListeningHistory> ListeningHistories { get; set; }
+        public DbSet<UserUsage> UserUsages { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -81,6 +82,11 @@ namespace Melodify.DataAccessLayer.Context
                 .HasIndex(x => x.Level)
                 .IsUnique();
 
+            modelBuilder.Entity<UserUsage>()
+                .HasOne(x => x.User)
+                .WithOne(x => x.UserUsage)
+                .HasForeignKey<UserUsage>(x => x.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<Package>().HasData(
              new Package

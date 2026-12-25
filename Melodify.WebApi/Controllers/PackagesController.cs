@@ -1,7 +1,11 @@
 ﻿using Melodify.BusinessLayer.Abstract;
 using Melodify.DtoLayer.PackagesDtos;
+using Melodify.EntityLayer.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace Melodify.WebApi.Controllers
 {
@@ -10,10 +14,11 @@ namespace Melodify.WebApi.Controllers
     public class PackagesController : ControllerBase
     {
         private readonly IPackageService _packageService;
-
+        
         public PackagesController(IPackageService packageService)
         {
             _packageService = packageService;
+            
         }
 
         [HttpGet]
@@ -41,6 +46,8 @@ namespace Melodify.WebApi.Controllers
             await _packageService.UpdateAsync(updateDto);
             return Ok("İlgili paket başarıyla güncellendi.");
         }
+
+       
 
        
     }
